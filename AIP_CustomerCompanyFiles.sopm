@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<otrs_package version="1.1">
+    <Name>AIP_CustomerCompanyFiles</Name>
+    <Version>6.0.1</Version>
+    <Framework>6.x.x</Framework>
+    <Vendor>Aleksei I. Popov</Vendor>
+    <URL>http://aipopov.ru/</URL>
+    <License>GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007</License>
+    <Description Lang="en">Customer Company Files</Description>
+    <Description Lang="ru">Customer Company Files</Description>
+    <BuildDate>2026-12-16 12:34:56</BuildDate>
+    <ModuleRequired Version="3.13">MIME::Base64</ModuleRequired>
+
+    <IntroInstall Lang="ru" Title="Установка" Type="pre">
+    </IntroInstall>
+    <IntroInstall Lang="ru" Title="" Type="post">
+        &lt;br&gt;&lt;b&gt;Установка завершена&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;
+        &lt;b&gt;После установки пакета надо перезапустить Apache&lt;/b&gt;&lt;br&gt;&lt;br&gt;
+    </IntroInstall>
+    <IntroInstall Lang="en" Title="Setup" Type="pre">
+    </IntroInstall>
+    <IntroInstall Lang="en" Title="" Type="post">
+        &lt;br&gt;&lt;b&gt;Setup finish&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;
+        &lt;b&gt;You should restart Apache after setup&lt;/b&gt;&lt;br&gt;&lt;br&gt;
+    </IntroInstall>
+
+    <DatabaseInstall>
+        <TableCreate Type="post" Name="aip_customer_company_files">
+            <Column AutoIncrement="true" Name="id" PrimaryKey="true" Required="true" Type="BIGINT"></Column>
+            <Column Name="customer_id" Required="true" Size="1024" Type="VARCHAR"></Column>
+            <Column Name="file_name" Required="false" Size="256" Type="VARCHAR"></Column>
+            <Column Name="valid_id" Required="true" Type="SMALLINT"></Column>
+            <Column Name="file_patch" Required="false" Size="1024" Type="VARCHAR"></Column>
+            <Column Name="file_size" Required="true" Type="BIGINT"></Column>
+            <Column Name="content_type" Required="false" Size="256" Type="VARCHAR"></Column>
+            <Column Name="file_content" Required="false" Type="LONGBLOB"/>
+            <Column Name="md5_hash" Required="false" Size="32" Type="VARCHAR"/>
+            <Column Name="create_time" Required="false" Type="DATE"></Column>
+            <Column Name="created_by" Required="true" Type="INTEGER"></Column>
+            <Column Name="change_time" Required="true" Type="DATE"></Column>
+            <Column Name="changed_by" Required="true" Type="INTEGER"></Column>
+            <Index Name="aip_customer_company_files_i1">
+                <IndexColumn Name="customer_id">
+                </IndexColumn>
+            </Index>
+        </TableCreate>
+    </DatabaseInstall>
+
+    <Filelist>
+        <File Location="Custom/Kernel/Modules/AdminCustomerCompany.pm" Permission="644" Encode="Base64"></File>
+        <File Location="Custom/Kernel/Output/HTML/Templates/Standard/AdminCustomerCompany.tt" Permission="644" Encode="Base64"></File>
+        <File Location="Kernel/Language/ru_CustomerCompanyFiles.pm" Permission="644" Encode="Base64"></File>
+        <File Location="Kernel/Config/Files/XML/AIP_CustomerCompanyFiles.xml" Permission="644" Encode="Base64"></File>
+    </Filelist>
+
+</otrs_package>

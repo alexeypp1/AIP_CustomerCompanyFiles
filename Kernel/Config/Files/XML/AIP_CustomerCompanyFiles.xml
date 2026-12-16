@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<otrs_config version="2.0" init="Config">
+
+    <Setting Name="AIP::CustomerCompanyFiles::StorageType" Required="1" Valid="1">
+        <Description Translatable="1">Select where customer company files are stored.</Description>
+        <Navigation>AIP_CustomerCompanyFiles::Main</Navigation>
+
+        <Value>
+            <Item ValueType="Select" SelectedID="base">
+                <Item ValueType="Option" Value="base">base</Item>
+                <Item ValueType="Option" Value="disc">disc</Item>
+            </Item>
+        </Value>
+    </Setting>
+
+    <Setting Name="AIP::CustomerCompanyFiles::FilesDir" Required="0" Valid="1">
+        <Description Translatable="1">Folder for stored files if StorageType eq DISC.</Description>
+        <Navigation>AIP_CustomerCompanyFiles::Main</Navigation>
+        <Value>
+            <Item ValueType="String">/opt/otrs/var/tmp</Item>
+        </Value>
+    </Setting>
+
+    <Setting Name="AIP::CustomerCompanyFiles::MaximumFileSize" Required="0" Valid="1">
+        <Description Translatable="1">Maximum file size (MB).</Description>
+        <Navigation>AIP_CustomerCompanyFiles::Main</Navigation>
+        <Value>
+            <Item ValueType="String">19</Item>
+        </Value>
+    </Setting>
+
+
+
+</otrs_config>
